@@ -18,6 +18,12 @@ Strontium Linux LXQt contains the base Fedora 44 envrionment, as well as the LXQ
 
 The blueprint can be found in `blueprint-lxqt.toml`.
 
+### 3. Strontium Linux Home
+
+Strontium Linux LXQt contains the base Fedora 44 envrionment, as well as packages to run the [Strontianite](https://github.com/strontium-linxu/strontianite) shell.
+
+The blueprint can be found in `blueprint-home.toml`.
+
 ## Contributing
 
 Strontium Linux welcomes contributions! Before you contribute, do note that **AI generated code is completely banned** to ensure quality and consistency.
@@ -26,45 +32,29 @@ Please ensure that your contributions are meaningful and do not add extra depend
 
 ## Dependencies
 
-You need to install the dependencies for `composer-cli` before getting started. It is recommended that you use a Fedora system.
+You need to install `image-builder` before getting started. It is recommended that you use a Fedora system.
 
 ```bash
-# Install dependencies
-sudo dnf install osbuild-composer composer-cli -y
-
-# Enable the osbuild-composer socket
-sudo systemctl enable --now osbuild-composer.socket
-
-# Add your user to the weldr group
-sudo usermod -aG weldr $USER
-
-# Create the weldr group
-newgrp weldr
+sudo dnf install image-builder
 ```
 
 ## How To Build
 
-1. Push the blueprint
+1. Build the ISO installer
 
 ```bash
-composer-cli blueprints push blueprint-[version].toml # e.g. composer-cli blueprints push blueprint-minimal.toml
+sudo image-builder build --with-manifest --output-dir out --blueprint blueprint-home.toml image-installer
 ```
 
-2. Build the image
+2. Build the raw disk image
 
 ```bash
-composer-cli compose start [blueprint-name] image-installer # e.g. composer-cli compose start strontium-minimal image-installer
+sudo image-builder build --with-manifest --output-dir out --blueprint blueprint-home.toml minimal-raw
 ```
 
-3. Retrieve the ISO
+3. Run the ISO/raw disk image
 
-```bash
-composer-cli compose image [blueprint-commit-hash] # e.g. composer-cli compose image c8cf5e8a-54a0-4361-9def-edea81742d9b
-```
-
-4. Run the ISO
-
-You can use your preferred virtual machine like QEMU to run the live ISO or boot it from a USB stick.
+You can use your preferred virtual machine like QEMU to run the live ISO or boot it from a USB stick on bare metal.
 
 ## License
 

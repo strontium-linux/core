@@ -30,6 +30,8 @@ Strontium Linux welcomes contributions! Before you contribute, do note that **AI
 
 Please ensure that your contributions are meaningful and do not add extra dependencies or files if it does not serve a specific purpose.
 
+You should familiarize yourself with [OSBuild](https://osbuild.org) and [Image Builder](https://osbuild.org/docs/developer-guide/projects/image-builder) before you get started.
+
 ## Dependencies
 
 You need to install `image-builder` before getting started. It is recommended that you use a Fedora system.

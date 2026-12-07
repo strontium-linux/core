@@ -31,8 +31,6 @@ def build_home():
 
     print("Generating manifest")
 
-    os.makedirs(f"out/manifests", exist_ok=True)
-
     result = subprocess.run(
         [
             "image-builder",

@@ -1,5 +1,8 @@
 # Strontium Linux build script
 #
+# Contributions are welcomed for this script! Improvements and bug fixes will be considered given that is has a
+# meaningful purpose and is not AI generated as stated in our contribution policy.
+#
 # Refer to OSBuild image-builder documentation at https://osbuild.org/docs/developer-guide/projects/image-builder
 # Manifest documentation can be found at https://osbuild.org/docs/developer-guide/projects/osbuild/manifest
 
@@ -11,8 +14,7 @@ STRONTIANITE_URL = "https://github.com/strontium-linux/strontianite/releases/dow
 
 def extract_strontianite():
     print("Extracting Strontianite")
-
-    os.makedirs("out/work", exist_ok=True)
+    
     urllib.request.urlretrieve(STRONTIANITE_URL, "out/work/strontianite.tar.gz")
 
     with tarfile.open("out/work/strontianite.tar.gz", "r:gz") as tar:

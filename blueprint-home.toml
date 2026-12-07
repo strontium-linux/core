@@ -106,34 +106,6 @@ BUG_REPORT_URL="https://github.com/strontium-linux/core/issues"
 SUPPORT_END=2027-12-08
 """
 
-[[customizations.files]]
-path = "/usr/local/bin/extract-strontianite.sh"
-mode = "0755"
-user = "root"
-group = "root"
-data = """
-#!/bin/bash
-
-set -e
-
-INSTALL_DIR="/opt/strontianite"
-STRONTIANITE_BINARY="$INSTALL_DIR/bundle/strontianite"
-
-if [ -f "$STRONTIANITE_BINARY" ]; then
-	exit 0
-fi
-
-mkdir -p "$INSTALL_DIR"
-
-curl -fL --retry 5 "https://github.com/strontium-linux/strontianite/releases/download/v1.0.2/strontianite-linux-x64.tar.gz" -o /tmp/strontianite-release.tar.gz
-
-tar -xvzf /tmp/strontianite-release.tar.gz -C "$INSTALL_DIR"
-
-chmod +x "$INSTALL_DIR/bundle/strontianite"
-
-rm -rf /tmp/strontianite-release.tar.gz
-"""
-
 [[customizations.directories]]
 path = "/etc/xdg/labwc"
 mode = "0755"
@@ -171,8 +143,7 @@ group = "root"
 data = """
 [Unit]
 Description=Start Strontianite shell
-After=local-fs.target extract-strontianite.service systemd-user-sessions.service systemd-logind.service plymouth-quit-wait.service getty@tty1.service kmsconvt@tty1.service
-Requires=extract-strontianite.service
+After=local-fs.target systemd-user-sessions.service systemd-logind.service plymouth-quit-wait.service getty@tty1.service kmsconvt@tty1.service
 Conflicts=getty@tty1.service kmsconvt@tty1.service
 StartLimitIntervalSec=0
 

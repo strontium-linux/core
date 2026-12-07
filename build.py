@@ -1,8 +1,5 @@
 # Strontium Linux build script
 #
-# Contributions are welcomed for this script! Improvements and bug fixes will be considered given that is has a
-# meaningful purpose and is not AI generated as stated in our contribution policy.
-#
 # Refer to OSBuild image-builder documentation at https://osbuild.org/docs/developer-guide/projects/image-builder
 # Manifest documentation can be found at https://osbuild.org/docs/developer-guide/projects/osbuild/manifest
 
@@ -127,5 +124,7 @@ print("Building Strontium Linux builds")
 
 if Path("out/work").is_dir():
     shutil.rmtree("out/work")
+
+os.makedirs("out/work")
 
 build_home()

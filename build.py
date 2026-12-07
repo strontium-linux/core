@@ -3,15 +3,19 @@
 # Refer to OSBuild image-builder documentation at https://osbuild.org/docs/developer-guide/projects/image-builder
 # Manifest documentation can be found at https://osbuild.org/docs/developer-guide/projects/osbuild/manifest
 
-import os, subprocess, json, urllib.request, hashlib, tarfile, shutil
+import os, subprocess, json, urllib.request, hashlib, tarfile, shutil, sys
 from pathlib import Path
 
 STRONTIANITE_URL = "https://github.com/strontium-linux/strontianite/releases/download/v1.1.0/strontianite-linux-x64.tar.gz"
 
+RED = "\033[91m"
+GREEN = "\033[92m"
+RESET = "\033[0m"
+
 
 def extract_strontianite():
     print("Extracting Strontianite")
-    
+
     urllib.request.urlretrieve(STRONTIANITE_URL, "out/work/strontianite.tar.gz")
 
     with tarfile.open("out/work/strontianite.tar.gz", "r:gz") as tar:
@@ -40,7 +44,7 @@ def build_home():
         text=True,
     )
     if result.returncode != 0:
-        print(f"Failed to generate manifest: {result.stderr}")
+        print(f"{RED}Failed to generate manifest: {result.stderr}{RESET}")
         return
 
     data = json.loads(result.stdout)
@@ -80,7 +84,7 @@ def build_home():
             file_sources["items"][checksum] = {"url": filepath.absolute().as_uri()}
             copy_paths.append(
                 {
-                    "from": f"input://file/{checksum}",
+                    "from": f"input://curlfile/{checksum}",
                     "to": f"tree:///opt/strontianite/{str(relative_path)}",
                 }
             )
@@ -96,7 +100,7 @@ def build_home():
     # org.osbuild.copy stage
     new_stages[1]["options"]["paths"] = copy_paths
     new_stages[1]["inputs"] = {
-        "file": {
+        "curlfile": {
             "type": "org.osbuild.files",
             "origin": "org.osbuild.source",
             "references": references,
@@ -108,16 +112,43 @@ def build_home():
     ]
     os_pipeline_stages.extend(new_stages)
 
-    data["sources"]["org.osbuild.files"] = file_sources
+    data["sources"]["org.osbuild.curl"] = file_sources
 
     updated_manifest = json.dumps(data)
 
     with open("out/work/manifest.json", "w") as f:
         f.write(updated_manifest)
 
-    print("Successfully updated manifest")
+    print(f"{GREEN}Successfully updated manifest{RESET}")
 
-    # TODO(ingStudiosOfficial): Build based on manifest
+    if Path("out/bootiso").is_dir():
+        shutil.rmtree("out/bootiso")
+
+    result = subprocess.run(
+        [
+            "sudo",
+            "osbuild",
+            "--output-directory",
+            "out",
+            "--export",
+            "bootiso",
+            "--store",
+            "out/work/store",
+            "out/work/manifest.json",
+        ],
+    )
+    if result.returncode != 0:
+        print(f"{RED}Failed to build ISO{RESET}")
+        return
+
+    print(f"{GREEN}Successfully built ISO at out/bootiso/installer.iso{RESET}")
+
+
+if os.geteuid() != 0:
+    print(
+        f"{RED}Root priviliges required to run this script (hint: run with sudo){RESET}"
+    )
+    sys.exit(1)
 
 
 print("Building Strontium Linux builds")

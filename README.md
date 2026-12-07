@@ -34,27 +34,21 @@ You should familiarize yourself with [OSBuild](https://osbuild.org) and [Image B
 
 ## Dependencies
 
-You need to install `image-builder` before getting started. It is recommended that you use a Fedora system.
+You need to install `image-builder` and `osbuild` before getting started. It is recommended that you use a Fedora system.
 
 ```bash
-sudo dnf install image-builder
+sudo dnf install image-builder osbuild
 ```
 
 ## How To Build
 
-1. Build the ISO installer
+1. Run the Python build script
 
 ```bash
-sudo image-builder build --with-manifest --output-dir out --blueprint blueprint-home.toml image-installer
+sudo python build.py
 ```
 
-2. Build the raw disk image
-
-```bash
-sudo image-builder build --with-manifest --output-dir out --blueprint blueprint-home.toml minimal-raw
-```
-
-3. Run the ISO/raw disk image
+2. Run the ISO/raw disk image
 
 You can use your preferred virtual machine like QEMU to run the live ISO or boot it from a USB stick on bare metal.
 

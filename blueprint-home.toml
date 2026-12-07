@@ -134,28 +134,6 @@ chmod +x "$INSTALL_DIR/bundle/strontianite"
 rm -rf /tmp/strontianite-release.tar.gz
 """
 
-[[customizations.files]]
-path = "/etc/systemd/system/extract-strontianite.service"
-mode = "0644"
-user = "root"
-group = "root"
-data = """
-[Unit]
-Description=Extract Strontianite shell
-DefaultDependencies=no
-After=local-fs.target network-online.target
-Wants=network-online.target
-Before=strontianite-labwc.service
-
-[Service]
-Type=oneshot
-RemainAfterExit=yes
-ExecStart=/usr/local/bin/extract-strontianite.sh
-
-[Install]
-WantedBy=multi-user.target
-"""
-
 [[customizations.directories]]
 path = "/etc/xdg/labwc"
 mode = "0755"
@@ -262,7 +240,6 @@ groups = ["wheel", "users", "video", "render", "audio", "input"]
 
 [customizations.services]
 enabled = [
-	"extract-strontianite",
 	"strontianite-labwc.service",
 	"add-flathub.service"
 ]

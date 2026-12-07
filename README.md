@@ -20,7 +20,7 @@ The blueprint can be found in `blueprint-lxqt.toml`.
 
 ### 3. Strontium Linux Home
 
-Strontium Linux Home contains the base Fedora 44 envrionment, as well as packages to run the [Strontianite](https://github.com/strontium-linxu/strontianite) shell.
+Strontium Linux Home contains the base Fedora 44 envrionment, as well as packages to run the [Strontianite](https://github.com/strontium-linux/strontianite) shell.
 
 The blueprint can be found in `blueprint-home.toml`.
 

@@ -27,10 +27,8 @@ def get_checksum(filepath: Path) -> str:
         return f"sha256:{hashlib.file_digest(f, 'sha256').hexdigest()}"
 
 
-def build_home():
-    print(f"Building Strontium Home")
-
-    print("Generating manifest")
+def build_export(export_name: str, export_type: str):
+    print(f"Generating manifest for {export_name}")
 
     result = subprocess.run(
         [
@@ -38,7 +36,7 @@ def build_home():
             "manifest",
             "--blueprint",
             "blueprint-home.toml",
-            "image-installer",
+            export_name,
         ],
         capture_output=True,
         text=True,
@@ -48,8 +46,6 @@ def build_home():
         return
 
     data = json.loads(result.stdout)
-
-    extract_strontianite()
 
     file_sources = {"items": {}}
 
@@ -116,7 +112,7 @@ def build_home():
 
     updated_manifest = json.dumps(data)
 
-    with open("out/work/manifest.json", "w") as f:
+    with open(f"out/work/{export_name}-manifest.json", "w") as f:
         f.write(updated_manifest)
 
     print(f"{GREEN}Successfully updated manifest{RESET}")
@@ -129,19 +125,31 @@ def build_home():
             "sudo",
             "osbuild",
             "--output-directory",
-            "out",
+            "out/exports",
             "--export",
-            "bootiso",
+            export_type,
             "--store",
             "out/work/store",
-            "out/work/manifest.json",
+            f"out/work/{export_name}-manifest.json",
         ],
     )
     if result.returncode != 0:
         print(f"{RED}Failed to build ISO{RESET}")
         return
 
-    print(f"{GREEN}Successfully built ISO at out/bootiso/installer.iso{RESET}")
+    print(f"{GREEN}Successfully built {export_name}{RESET}")
+
+
+def build_home():
+    print(f"Building Strontium Home")
+
+    extract_strontianite()
+
+    build_export("image-installer", "bootiso")
+    build_export("minimal-raw", "xz")
+
+    print(f"{GREEN}Successfully built all exports{RESET}")
+    print("Results can be found in out/exports")
 
 
 if os.geteuid() != 0:

@@ -24,6 +24,8 @@ Strontium Linux Home contains the base Fedora 44 envrionment, as well as package
 
 The blueprint can be found in `blueprint-home.toml`.
 
+The default username is `strontium` and the password is `strontium`.
+
 ## Contributing
 
 Strontium Linux welcomes contributions! Before you contribute, do note that **AI generated code is completely banned** to ensure quality and consistency.

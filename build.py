@@ -6,7 +6,7 @@
 import os, subprocess, json, urllib.request, hashlib, tarfile, shutil, sys
 from pathlib import Path
 
-STRONTIANITE_URL = "https://github.com/strontium-linux/strontianite/releases/download/v1.1.0/strontianite-linux-x64.tar.gz"
+STRONTIANITE_URL = "https://github.com/strontium-linux/strontianite/releases/download/v1.1.1/strontianite-linux-x64.tar.gz"
 
 RED = "\033[91m"
 GREEN = "\033[92m"
